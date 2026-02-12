@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>なぜMarkdownが"AI時代の最強フォーマット"なのか？</title>
+<meta name="description" content="生成AI活用におけるMarkdownファイルの重要性を非エンジニアにもわかりやすく図解で解説します。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 100px 20px 70px;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a3e 50%, #0f0f1a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(52,211,153,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(99,102,241,0.08) 0%, transparent 50%);
+    animation: heroGlow 8s ease-in-out infinite alternate;
+  }
+  @keyframes heroGlow {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(-5%,3%); }
+  }
+  .hero .breadcrumb {
+    font-size: 0.85rem;
+    color: #64748b;
+    position: relative;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+  .hero .breadcrumb span { color: #818cf8; }
+  .hero h1 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #34d399, #818cf8, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .hero .subtitle {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    position: relative;
+    margin-bottom: 30px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero .date-badge {
+    display: inline-block;
+    background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 0.85rem;
+    color: #6ee7b7;
+    position: relative;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== SECTION TITLES ===== */
+  .section-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 70px 0 12px;
+    color: #f1f5f9;
+  }
+  .section-desc {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-num {
+    display: inline-block;
+    background: linear-gradient(135deg, #818cf8, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* ===== SECTION 1: FILE FORMAT COMPARE ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .compare-card {
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .compare-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .compare-card.word {
+    background: linear-gradient(145deg, #1a2332, #1e293b);
+    border: 1px solid rgba(59,130,246,0.25);
+  }
+  .compare-card.pdf {
+    background: linear-gradient(145deg, #1a2332, #1e293b);
+    border: 1px solid rgba(239,68,68,0.25);
+  }
+  .compare-card.md {
+    background: linear-gradient(145deg, #1a2332, #1e293b);
+    border: 1px solid rgba(52,211,153,0.35);
+    box-shadow: 0 0 30px rgba(52,211,153,0.08);
+  }
+  .compare-card .file-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .compare-card .file-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+  }
+  .compare-card .file-ext {
+    font-size: 0.85rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .word .file-ext { background: rgba(59,130,246,0.12); color: #93c5fd; }
+  .pdf .file-ext { background: rgba(239,68,68,0.12); color: #fca5a5; }
+  .md .file-ext { background: rgba(52,211,153,0.15); color: #6ee7b7; }
+
+  .rating-list {
+    text-align: left;
+    margin-top: 12px;
+  }
+  .rating-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.88rem;
+  }
+  .rating-item:last-child { border-bottom: none; }
+  .rating-label { color: #94a3b8; }
+  .rating-stars { letter-spacing: 2px; font-size: 0.9rem; }
+  .stars-high { color: #34d399; }
+  .stars-mid { color: #fbbf24; }
+  .stars-low { color: #ef4444; }
+
+  .winner-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(135deg, #34d399, #059669);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== KEY INSIGHT BOX ===== */
+  .insight-box {
+    background: linear-gradient(135deg, #1e1e3a, #162032);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin: 20px 0 60px;
+    border: 1px solid rgba(52,211,153,0.15);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .insight-box .insight-icon {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .insight-box .insight-text h4 {
+    color: #6ee7b7;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .insight-box .insight-text p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+  .insight-box .insight-text strong { color: #f1f5f9; }
+
+  /* ===== SECTION 2: MARKDOWN PREVIEW ===== */
+  .preview-section {
+    background: linear-gradient(135deg, #1e1e3a, #162032);
+    border-radius: 24px;
+    padding: 50px 40px;
+    margin: 0 0 60px;
+    border: 1px solid rgba(99,102,241,0.15);
+  }
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+  .preview-pane {
+    border-radius: 16px;
+    padding: 28px;
+    font-size: 0.88rem;
+    line-height: 2;
+    min-height: 340px;
+  }
+  .preview-pane.source {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(99,102,241,0.2);
+    font-family: 'Courier New', Consolas, monospace;
+    color: #c4b5fd;
+  }
+  .preview-pane.source .pane-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.75rem;
+    color: #818cf8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .preview-pane.result {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(52,211,153,0.15);
+    color: #e2e8f0;
+  }
+  .preview-pane.result .pane-title {
+    font-size: 0.75rem;
+    color: #34d399;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .preview-pane.result h2 {
+    font-size: 1.3rem;
+    color: #f1f5f9;
+    border-bottom: 2px solid rgba(52,211,153,0.3);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .preview-pane.result ul {
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+  .preview-pane.result li {
+    margin-bottom: 4px;
+    color: #cbd5e1;
+  }
+  .preview-pane.result .bold-text { font-weight: 700; color: #f1f5f9; }
+  .preview-pane.result a { color: #818cf8; text-decoration: underline; }
+  .preview-arrow {
+    text-align: center;
+    font-size: 2rem;
+    color: #475569;
+  }
+  .source-line { margin-bottom: 4px; }
+  .source-line .hash { color: #818cf8; font-weight: 700; }
+  .source-line .bold-marker { color: #f472b6; }
+  .source-line .link-marker { color: #34d399; }
+  .source-line .list-marker { color: #fbbf24; }
+  .source-line .comment { color: #64748b; font-style: italic; }
+
+  /* ===== SECTION 3: WHY MARKDOWN FOR AI ===== */
+  .reason-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .reason-card {
+    border-radius: 18px;
+    padding: 32px 28px;
+    background: linear-gradient(145deg, #1e1e3a, #162032);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .reason-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+  .reason-card .reason-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+  .reason-card:nth-child(1) .reason-icon { background: rgba(52,211,153,0.12); }
+  .reason-card:nth-child(2) .reason-icon { background: rgba(99,102,241,0.12); }
+  .reason-card:nth-child(3) .reason-icon { background: rgba(244,114,182,0.12); }
+  .reason-card:nth-child(4) .reason-icon { background: rgba(251,191,36,0.12); }
+  .reason-card h4 {
+    font-size: 1.1rem;
+    color: #f1f5f9;
+    margin-bottom: 10px;
+  }
+  .reason-card p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.8;
+  }
+
+  /* ===== SECTION 4: RAG × MARKDOWN WORKFLOW ===== */
+  .workflow-section {
+    margin: 0 0 60px;
+  }
+  .workflow-card {
+    background: linear-gradient(145deg, #1e1e3a, #162032);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px;
+    min-width: 120px;
+    text-align: center;
+  }
+  .flow-step .step-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+  }
+  .flow-step:hover .step-icon {
+    transform: scale(1.1);
+  }
+  .flow-step .step-icon.green { background: rgba(52,211,153,0.12); border: 2px solid rgba(52,211,153,0.3); }
+  .flow-step .step-icon.purple { background: rgba(99,102,241,0.12); border: 2px solid rgba(99,102,241,0.3); }
+  .flow-step .step-icon.pink { background: rgba(244,114,182,0.12); border: 2px solid rgba(244,114,182,0.3); }
+  .flow-step .step-icon.blue { background: rgba(59,130,246,0.12); border: 2px solid rgba(59,130,246,0.3); }
+  .flow-step .step-label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .flow-step .step-sub {
+    font-size: 0.73rem;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .flow-arrow {
+    font-size: 1.6rem;
+    color: #475569;
+    margin: 0 4px;
+    padding-bottom: 28px;
+  }
+
+  .flow-highlight {
+    margin-top: 28px;
+    padding: 18px 24px;
+    border-radius: 14px;
+    background: rgba(52,211,153,0.06);
+    border-left: 3px solid #34d399;
+    font-size: 0.9rem;
+    color: #a7f3d0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .flow-highlight strong { color: #6ee7b7; }
+
+  /* ===== DETAIL FLOW: MD FILES ===== */
+  .md-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    gap: 0;
+    margin-top: 32px;
+    align-items: center;
+  }
+  .md-detail-box {
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .md-detail-box.folder {
+    background: rgba(52,211,153,0.06);
+    border: 2px dashed rgba(52,211,153,0.25);
+  }
+  .md-detail-box.search {
+    background: rgba(99,102,241,0.06);
+    border: 2px dashed rgba(99,102,241,0.25);
+  }
+  .md-detail-box.output {
+    background: rgba(244,114,182,0.06);
+    border: 2px dashed rgba(244,114,182,0.25);
+  }
+  .md-detail-box .detail-icon { font-size: 2.4rem; margin-bottom: 10px; }
+  .md-detail-box .detail-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+  }
+  .md-detail-box .detail-desc {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+  .md-detail-arrow {
+    text-align: center;
+    font-size: 2rem;
+    color: #475569;
+  }
+  .file-list {
+    text-align: left;
+    margin-top: 10px;
+  }
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #6ee7b7;
+    padding: 3px 0;
+  }
+  .file-item .fi-icon { opacity: 0.6; }
+
+  /* ===== SECTION 5: ACTION STEPS ===== */
+  .action-section {
+    background: linear-gradient(135deg, #1e1e3a, #0f1f2e);
+    border-radius: 24px;
+    padding: 50px 40px;
+    margin: 0 0 60px;
+    border: 1px solid rgba(52,211,153,0.12);
+  }
+  .action-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 10px;
+  }
+  .action-step {
+    text-align: center;
+    padding: 32px 24px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .action-step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+  .action-step .step-number {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    color: #fff;
+  }
+  .action-step:nth-child(1) .step-number { background: linear-gradient(135deg, #34d399, #059669); }
+  .action-step:nth-child(2) .step-number { background: linear-gradient(135deg, #818cf8, #6366f1); }
+  .action-step:nth-child(3) .step-number { background: linear-gradient(135deg, #f472b6, #ec4899); }
+  .action-step .action-icon {
+    font-size: 2.8rem;
+    margin: 12px 0 16px;
+  }
+  .action-step h4 {
+    font-size: 1.1rem;
+    color: #f1f5f9;
+    margin-bottom: 10px;
+  }
+  .action-step p {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+  .action-step .tool-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 14px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .action-step:nth-child(1) .tool-tag { background: rgba(52,211,153,0.12); color: #6ee7b7; }
+  .action-step:nth-child(2) .tool-tag { background: rgba(99,102,241,0.12); color: #a5b4fc; }
+  .action-step:nth-child(3) .tool-tag { background: rgba(244,114,182,0.12); color: #f9a8d4; }
+
+  /* ===== CONNECTOR ARROWS (between action steps) ===== */
+  .action-connector {
+    display: none; /* shown only on desktop via grid */
+  }
+
+  /* ===== PDF LINK SECTION ===== */
+  .pdf-link-section {
+    text-align: center;
+    margin: 20px 0 40px;
+  }
+  .pdf-link-section p {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  .pdf-link-section a {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(129,140,248,0.4);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .pdf-link-section a:hover { color: #a5b4fc; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: #475569;
+    font-size: 0.8rem;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.7rem; }
+    .compare-grid, .action-steps { grid-template-columns: 1fr; }
+    .reason-grid { grid-template-columns: 1fr; }
+    .preview-grid { grid-template-columns: 1fr; gap: 16px; }
+    .preview-arrow { transform: rotate(90deg); }
+    .md-detail-grid { grid-template-columns: 1fr; gap: 16px; }
+    .md-detail-arrow { transform: rotate(90deg); }
+    .preview-section, .action-section { padding: 30px 20px; }
+    .workflow-card { padding: 24px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); padding: 0; }
+    .insight-box { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="breadcrumb">RAG説明資料 <span>▸</span> <span>Markdownの重要性</span></div>
+  <h1>なぜMarkdownが<br>"AI時代の最強フォーマット"<br>なのか？</h1>
+  <p class="subtitle">生成AIを最大限に活かすカギは、情報の"入れ物"にあります。<br>非エンジニアでも今日から使える、Markdownの力を解説します。</p>
+  <span class="date-badge">📄 RAG説明資料 続編 ─ 2026年2月</span>
+</div>
+
+<div class="container">
+
+  <!-- ================================================
+       SECTION 1: ファイル形式の比較
+       ================================================ -->
+  <div style="text-align:center; margin-top:70px;">
+    <span class="section-num">Section 01</span>
+  </div>
+  <h2 class="section-title">まず、ファイル形式を比べてみよう</h2>
+  <p class="section-desc">Word、PDF、Markdown ── 見た目は似ていても、AIにとっての"読みやすさ"はまったく違います</p>
+
+  <div class="compare-grid">
+    <!-- Word -->
+    <div class="compare-card word animate-in delay-1">
+      <div class="file-icon">📝</div>
+      <div class="file-name">Word</div>
+      <span class="file-ext">.docx</span>
+      <div class="rating-list">
+        <div class="rating-item">
+          <span class="rating-label">AIの読みやすさ</span>
+          <span class="rating-stars stars-low">★★☆☆☆</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">人間の編集しやすさ</span>
+          <span class="rating-stars stars-high">★★★★★</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">バージョン管理</span>
+          <span class="rating-stars stars-low">★☆☆☆☆</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">ファイルサイズ</span>
+          <span class="rating-stars stars-low">大きい</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">中身の構造</span>
+          <span class="rating-stars stars-mid">XML</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF -->
+    <div class="compare-card pdf animate-in delay-2">
+      <div class="file-icon">📕</div>
+      <div class="file-name">PDF</div>
+      <span class="file-ext">.pdf</span>
+      <div class="rating-list">
+        <div class="rating-item">
+          <span class="rating-label">AIの読みやすさ</span>
+          <span class="rating-stars stars-low">★★☆☆☆</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">人間の編集しやすさ</span>
+          <span class="rating-stars stars-low">★☆☆☆☆</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">バージョン管理</span>
+          <span class="rating-stars stars-low">★☆☆☆☆</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">ファイルサイズ</span>
+          <span class="rating-stars stars-mid">中くらい</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">中身の構造</span>
+          <span class="rating-stars stars-low">バイナリ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Markdown -->
+    <div class="compare-card md animate-in delay-3">
+      <div class="winner-badge">🏆 AI最適</div>
+      <div class="file-icon">📄</div>
+      <div class="file-name">Markdown</div>
+      <span class="file-ext">.md</span>
+      <div class="rating-list">
+        <div class="rating-item">
+          <span class="rating-label">AIの読みやすさ</span>
+          <span class="rating-stars stars-high">★★★★★</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">人間の編集しやすさ</span>
+          <span class="rating-stars stars-high">★★★★☆</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">バージョン管理</span>
+          <span class="rating-stars stars-high">★★★★★</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">ファイルサイズ</span>
+          <span class="rating-stars stars-high">最小</span>
+        </div>
+        <div class="rating-item">
+          <span class="rating-label">中身の構造</span>
+          <span class="rating-stars stars-high">プレーンテキスト</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight Box -->
+  <div class="insight-box">
+    <div class="insight-icon">💡</div>
+    <div class="insight-text">
+      <h4>ポイント：AIが "読める" のはテキストだけ</h4>
+      <p>WordやPDFは見た目がキレイですが、中身は<strong>複雑なデータ構造</strong>で包まれています。<br>
+      AIにとっては、これを"解凍"してから読む必要があり、<strong>情報の欠落や誤読</strong>が起きやすくなります。<br>
+      一方、Markdownは<strong>そのままテキストとして読める</strong>ので、AIが100%正確に内容を把握できます。</p>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SECTION 2: Markdownの書き方
+       ================================================ -->
+  <div style="text-align:center;">
+    <span class="section-num">Section 02</span>
+  </div>
+  <h2 class="section-title">Markdownって、こんなにシンプル</h2>
+  <p class="section-desc">左が「書く側（ソースコード）」、右が「読む側（表示結果）」。<br>記号をつけるだけで、きれいな文書になります</p>
+
+  <div class="preview-section">
+    <div class="preview-grid">
+      <!-- Source -->
+      <div class="preview-pane source">
+        <div class="pane-title">✏️ 書く側（.md ファイル）</div>
+        <div class="source-line"><span class="hash">## </span>議事録：AI活用会議</div>
+        <div class="source-line">&nbsp;</div>
+        <div class="source-line"><span class="list-marker">- </span>日時：2026年2月12日</div>
+        <div class="source-line"><span class="list-marker">- </span>参加者：田中、佐藤</div>
+        <div class="source-line">&nbsp;</div>
+        <div class="source-line"><span class="hash">### </span>決定事項</div>
+        <div class="source-line">&nbsp;</div>
+        <div class="source-line"><span class="list-marker">1. </span><span class="bold-marker">**</span>RAGを導入<span class="bold-marker">**</span>する</div>
+        <div class="source-line"><span class="list-marker">2. </span>ナレッジは<span class="bold-marker">**</span>Markdown<span class="bold-marker">**</span>で統一</div>
+        <div class="source-line"><span class="list-marker">3. </span>参考：<span class="link-marker">[社内Wiki](https://...)</span></div>
+        <div class="source-line">&nbsp;</div>
+        <div class="source-line"><span class="comment">&gt; 次回は3月に進捗確認</span></div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="preview-arrow">→</div>
+
+      <!-- Result -->
+      <div class="preview-pane result">
+        <div class="pane-title">👁️ 見る側（表示結果）</div>
+        <h2>議事録：AI活用会議</h2>
+        <ul style="list-style: none; padding: 0;">
+          <li>📅 日時：2026年2月12日</li>
+          <li>👥 参加者：田中、佐藤</li>
+        </ul>
+        <h3 style="font-size: 1.05rem; color: #e2e8f0; margin: 16px 0 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">決定事項</h3>
+        <ol style="padding-left: 20px; margin-bottom: 12px;">
+          <li><span class="bold-text">RAGを導入</span>する</li>
+          <li>ナレッジは<span class="bold-text">Markdown</span>で統一</li>
+          <li>参考：<a href="#">社内Wiki</a></li>
+        </ol>
+        <blockquote style="border-left: 3px solid #475569; padding-left: 12px; color: #94a3b8; font-style: italic; margin-top: 12px;">
+          次回は3月に進捗確認
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SECTION 3: AIにとってなぜMarkdownが良いのか
+       ================================================ -->
+  <div style="text-align:center;">
+    <span class="section-num">Section 03</span>
+  </div>
+  <h2 class="section-title">AIにとってMarkdownが最強な4つの理由</h2>
+  <p class="section-desc">「見た目がキレイ」なだけじゃない。AIの"頭脳"にとって本質的に有利な理由があります</p>
+
+  <div class="reason-grid">
+    <div class="reason-card">
+      <div class="reason-icon">🔍</div>
+      <h4>① 構造がそのまま読める</h4>
+      <p><code>##</code> が見出し、<code>-</code> が箇条書き ── 記号がそのまま「意味」を持つので、AIは文書構造を瞬時に理解できます。Wordのように「隠れた設定」がないのが強みです。</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">⚡</div>
+      <h4>② ファイルが軽い</h4>
+      <p>Markdownはプレーンテキストなので、同じ内容でもWordの<strong>1/10以下のサイズ</strong>。AIが大量ファイルを一括で読む際、処理速度に大きな差が出ます。</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">🔗</div>
+      <h4>③ ファイル間リンクが使える</h4>
+      <p>Markdownでは <code>[[別のファイル]]</code> のようにリンクを書ける。AIがリンクを辿って<strong>関連情報を芋づる式に</strong>取得でき、より正確な回答につながります。</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">🔄</div>
+      <h4>④ 変更履歴が追える</h4>
+      <p>テキストファイルなので、Git等で<strong>いつ・誰が・何を変更したか</strong>がすべて記録されます。AIが「最新版はどれか」を間違えることがなくなります。</p>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SECTION 4: RAG × Markdown ワークフロー
+       ================================================ -->
+  <div style="text-align:center;">
+    <span class="section-num">Section 04</span>
+  </div>
+  <h2 class="section-title">RAG × Markdown の全体フロー</h2>
+  <p class="section-desc">前の資料で紹介したRAGの仕組みに「Markdown」を組み合わせると、こうなります</p>
+
+  <div class="workflow-section">
+    <div class="workflow-card">
+      <!-- Main Flow -->
+      <div class="flow">
+        <div class="flow-step">
+          <div class="step-icon green">👤</div>
+          <div class="step-label">あなた（ユーザー）</div>
+          <div class="step-sub">質問する</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon purple">🔍</div>
+          <div class="step-label">情報検索</div>
+          <div class="step-sub">フォルダ内を検索</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon green">📂</div>
+          <div class="step-label">.mdファイル群</div>
+          <div class="step-sub">ナレッジベース</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon pink">🤖</div>
+          <div class="step-label">AI（生成）</div>
+          <div class="step-sub">回答を生成</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-icon blue">📊</div>
+          <div class="step-label">質の高い回答</div>
+          <div class="step-sub">根拠ありの回答</div>
+        </div>
+      </div>
+
+      <div class="flow-highlight">
+        <span>⭐</span>
+        <span><strong>ここがポイント：</strong>Markdownだからこそ、AIが正確に検索・理解・引用できる。Word/PDFだと「この情報どこにあったっけ？」とAIが迷ってしまいます。</span>
+      </div>
+
+      <!-- Detail: MD Files breakdown -->
+      <div class="md-detail-grid">
+        <div class="md-detail-box folder">
+          <div class="detail-icon">📁</div>
+          <div class="detail-title">あなたのフォルダ</div>
+          <div class="detail-desc">日々のメモ・議事録・アイデアを<br>Markdownで保存</div>
+          <div class="file-list">
+            <div class="file-item"><span class="fi-icon">📄</span> 議事録_20260212.md</div>
+            <div class="file-item"><span class="fi-icon">📄</span> プロジェクト計画.md</div>
+            <div class="file-item"><span class="fi-icon">📄</span> AI活用アイデア.md</div>
+            <div class="file-item"><span class="fi-icon">📄</span> 顧客リサーチ.md</div>
+          </div>
+        </div>
+
+        <div class="md-detail-arrow">→</div>
+
+        <div class="md-detail-box search">
+          <div class="detail-icon">🧠</div>
+          <div class="detail-title">AIが検索 & 理解</div>
+          <div class="detail-desc">Markdownの構造（見出し・箇条書き）を<br>手がかりにピンポイントで情報を発見</div>
+        </div>
+
+        <div class="md-detail-arrow">→</div>
+
+        <div class="md-detail-box output">
+          <div class="detail-icon">✨</div>
+          <div class="detail-title">あなた専用の回答</div>
+          <div class="detail-desc">汎用的な回答ではなく、<br><strong style="color:#f9a8d4;">あなたの情報に基づいた</strong><br>パーソナルな回答を生成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SECTION 5: 今日からできるアクション
+       ================================================ -->
+  <div style="text-align:center;">
+    <span class="section-num">Section 05</span>
+  </div>
+  <h2 class="section-title">今日からできる3ステップ</h2>
+  <p class="section-desc">エンジニアでなくても、すぐに始められます</p>
+
+  <div class="action-section">
+    <div class="action-steps">
+      <div class="action-step">
+        <div class="step-number">1</div>
+        <div class="action-icon">💎</div>
+        <h4>Obsidianをインストール</h4>
+        <p>無料のメモアプリ。<br>Markdownファイルを<br>見やすく編集・管理できます。</p>
+        <span class="tool-tag">🆓 無料 / Mac・Win・スマホ対応</span>
+      </div>
+      <div class="action-step">
+        <div class="step-number">2</div>
+        <div class="action-icon">✍️</div>
+        <h4>メモを .md で書く</h4>
+        <p>議事録・アイデア・調査メモを<br>Markdownで書いて<br>フォルダに貯めていきます。</p>
+        <span class="tool-tag">📝 簡単な記号を覚えるだけ</span>
+      </div>
+      <div class="action-step">
+        <div class="step-number">3</div>
+        <div class="action-icon">🚀</div>
+        <h4>AIに読ませる</h4>
+        <p>貯めた.mdファイルを<br>AIツールに読み込ませて<br>あなた専用の回答を得ましょう！</p>
+        <span class="tool-tag">🤖 Gemini / Claude / ChatGPT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== まとめ ===== -->
+  <div class="insight-box" style="margin-bottom: 60px;">
+    <div class="insight-icon">🎯</div>
+    <div class="insight-text">
+      <h4>まとめ</h4>
+      <p>
+        生成AIは「あなたの情報」を読み込むことで、はじめて<strong>本当に役立つ回答</strong>を出せます。<br>
+        その情報の "入れ物" として、<strong>Markdownは最もAIフレンドリーなフォーマット</strong>です。<br>
+        今日からメモをMarkdownで書いて、AI時代の「自分専用ナレッジベース」を作りましょう！
+      </p>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  RAG説明資料 続編 ─ Markdownの重要性 │ 2026年2月作成
+</div>
+
+<!-- ===== Scroll Animation ===== -->
+<script>
+  // Intersection Observer for fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.animate-in').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
